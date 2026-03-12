@@ -1,9 +1,6 @@
 # Build output
 build/
 
-# Dump outputs
-dumps/
-
 # OS files
 .DS_Store
 Thumbs.db
