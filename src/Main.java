@@ -8,13 +8,17 @@ public class Main {
     public static void main(String[] args) throws Exception {
         if (args.length == 0) {
             System.out.println("================================================================================");
-            Logger.info("USO: java -cp build:libs/asm-9.9.1.jar dump.Main <versão|all>");
+            Logger.info("USO: ./run.sh <versão|all>");
             System.out.println("================================================================================");
             System.out.println();
             Logger.info("Exemplos:");
-            Logger.info("  dump.Main 1.8.9       - Gera dump da versão 1.8.9");
-            Logger.info("  dump.Main 1.21.11     - Gera dump da versão 1.21.11");
-            Logger.info("  dump.Main all         - Gera dump de TODAS as versões encontradas");
+            Logger.info("  ./run.sh 1.8.9          - Gera dump da versão 1.8.9");
+            Logger.info("  ./run.sh 1.21.11        - Gera dump da versão 1.21.11");
+            Logger.info("  ./run.sh all            - Gera dump de TODAS as versões encontradas");
+            System.out.println();
+            System.out.println("--------------------------------------------------------------------------------");
+            Logger.info("Comando alternativo:");
+            Logger.info("  java -cp build:libs/asm-9.9.1.jar dump.Main <versão|all>");
             System.out.println();
             System.exit(1);
         }
