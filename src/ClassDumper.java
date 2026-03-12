@@ -41,9 +41,9 @@ public class ClassDumper {
     }
 
     public static void dumpAllClasses(File vanillaJar, File outputFile) throws Exception {
-        System.out.println("[ClassDumper] Starting dump...");
-        System.out.println("[ClassDumper] JAR: " + vanillaJar.getAbsolutePath());
-        System.out.println("[ClassDumper] Output: " + outputFile.getAbsolutePath());
+        Logger.info("Starting dump...");
+        Logger.info("JAR: " + vanillaJar.getAbsolutePath());
+        Logger.info("Output: " + outputFile.getAbsolutePath());
 
         Map<String, ClassInfo> allClasses = new TreeMap<>();
         int totalInJar = 0;
@@ -63,13 +63,13 @@ public class ClassDumper {
             }
         }
 
-        System.out.println("[ClassDumper] Total de classes .class no JAR: " + totalInJar);
-        System.out.println("[ClassDumper] Classes processadas (sem $): " + allClasses.size());
+        Logger.info("Total de classes .class no JAR: " + totalInJar);
+        Logger.info("Classes processadas (sem $): " + allClasses.size());
 
         generateOutputFile(outputFile, allClasses);
 
-        System.out.println("[ClassDumper] COMPLETO! " + allClasses.size() + " classes processadas");
-        System.out.println("[ClassDumper] Arquivo gerado: " + outputFile.getAbsolutePath());
+        Logger.info("COMPLETO! " + allClasses.size() + " classes processadas");
+        Logger.info("Arquivo gerado: " + outputFile.getAbsolutePath());
     }
 
     private static ClassInfo parseClass(byte[] bytes, String entryName) {
@@ -253,7 +253,7 @@ public class ClassDumper {
             pw.println("Total de classes: " + allClasses.size());
             pw.println("================================================================================");
         }
-        System.out.println("[ClassDumper] Arquivo gerado: " + outputFile.getName());
+        Logger.info("Arquivo gerado: " + outputFile.getName());
     }
 
     private static byte[] readStream(InputStream is) throws IOException {
